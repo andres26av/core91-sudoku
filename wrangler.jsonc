@@ -3,9 +3,12 @@
   "name": "core91-sudoku",
   "compatibility_date": "2025-06-01",
   // Sitio estático: se publica public/. El juego vive en public/sudoku/
-  // para servirse en play.core91.dev/sudoku (ruta añadida cuando core91.dev esté en Cloudflare).
+  // y se sirve en https://play.core91.dev/sudoku
   "assets": {
     "directory": "./public"
   },
+  "routes": [
+    { "pattern": "play.core91.dev/sudoku*", "zone_name": "core91.dev" }
+  ],
   "workers_dev": true
 }
