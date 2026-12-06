@@ -150,6 +150,8 @@ body {
 .ad-below { width: min(94vw, 728px); min-height: 110px; margin-top: 2.5rem; }
 .ad-side { width: 300px; min-height: 600px; position: sticky; top: 1rem; align-self: flex-start; margin-top: 1rem; }
 @media (max-width: 1099px) { .ad-side { display: none !important; } }
+/* AdSense marca el bloque como "unfilled" cuando no tiene anuncio: no dejar el hueco. */
+.ad:has(ins[data-ad-status="unfilled"]) { display: none !important; }
 
 /* ---------- Texto informativo ---------- */
 
