@@ -2,8 +2,10 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "core91-sudoku",
   "compatibility_date": "2025-06-01",
-  // Sitio estático: solo se publica la carpeta public/
+  // Sitio estático: se publica public/. El juego vive en public/sudoku/
+  // para servirse en play.core91.dev/sudoku (ruta añadida cuando core91.dev esté en Cloudflare).
   "assets": {
     "directory": "./public"
-  }
+  },
+  "workers_dev": true
 }
