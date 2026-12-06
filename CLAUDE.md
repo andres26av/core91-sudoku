@@ -1,0 +1,27 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+Browser Sudoku game in plain HTML/CSS/JavaScript — no build step, no dependencies, no framework. UI text is in Spanish. It is meant to be pushed to GitHub and deployed as a static site on Cloudflare Pages linked to the repo (no build command, output directory = repo root).
+
+## Running and testing
+
+- Run locally: open `index.html` directly in a browser. The scripts are classic `<script>` tags (not ES modules) on purpose, so `file://` works; keep it that way unless a dev server is introduced.
+- Optional static server: `npx serve .` or `python -m http.server`.
+- No test framework. `js/sudoku.js` also exports via `module.exports`, so the logic can be checked from Node:
+  ```
+  node -e "const S=require('./js/sudoku.js'); const {puzzle}=S.generate('master'); console.log(S.countSolutions(puzzle,2))"
+  ```
+  (must print `1` — every generated puzzle has a unique solution).
+- Syntax check: `node --check js/app.js`.
+
+## Architecture
+
+- `js/sudoku.js`: pure logic, no DOM, exposed as `window.Sudoku` = `{ LEVELS, solve, countSolutions, generate }`. A board is a flat array of 81 ints (`index = row*9 + col`, `0` = empty). `solve` is a bitmask backtracking solver with a fewest-candidates heuristic; `generate(level)` fills a random full grid, then removes cells in random order while `countSolutions(puzzle, 2) === 1`, stopping at `LEVELS[level].clues`. Master may end a few clues above its target (~23–26) when no further removal keeps the solution unique.
+- `js/app.js`: one IIFE holding all UI state in a single `state` object (`puzzle` = givens, `solution`, `values` = current board, `selected`, `hover`, timer, mistakes). The 81 cells and 9 number-pad buttons are created once; the render functions (`renderCells`, `renderHighlight`, `renderPad`, `renderInfo`) only toggle classes and text and are re-run after every change.
+  - Highlight focus is `hover ?? selected`: hovering a cell highlights its row, column and 3×3 box; when the pointer leaves the board, the selected cell's units stay highlighted.
+  - The pad dims a number (`.done`) once it appears 9 times on the board, counting every occurrence, right or wrong, so the pad never reveals correctness.
+  - "Señalar números erróneos" (`settings.showErrors`, saved in `localStorage` under `sudoku.settings`) controls whether errors and the mistake counter are shown. Mistakes are counted only while it is on. Reaching `MAX_MISTAKES` (3) ends the game with the lose overlay, which offers to restart the same board (`restart()`) or start a new game. With the option off there is no limit, because losing would reveal which entry was wrong.
+- `index.html` holds the static shell: the start screen (level picker), the settings `<dialog>` and the win overlay. Overlays are toggled with the `hidden` attribute, which `css/styles.css` forces with `[hidden]{display:none!important}` because `.overlay` sets `display:flex`. The same rule covers `dialog:not([open])`: the settings dialog shares `.card` (`display:flex`), which would otherwise override the browser's default hiding of a closed `<dialog>`.

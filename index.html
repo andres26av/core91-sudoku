@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sudoku</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Sudoku</h1>
+    <div class="info">
+      <span id="level-label" class="badge"></span>
+      <span id="timer" class="timer">00:00</span>
+      <span id="mistakes" class="mistakes" hidden>Errores: 0</span>
+    </div>
+    <div class="actions">
+      <button id="btn-new" class="btn" type="button">Nuevo juego</button>
+      <button id="btn-settings" class="btn icon" type="button" aria-label="Configuración" title="Configuración">⚙</button>
+    </div>
+  </header>
+
+  <main class="game">
+    <div id="board" class="board" role="grid" aria-label="Tablero de Sudoku"></div>
+    <div class="tools">
+      <button id="btn-erase" class="btn" type="button">Borrar</button>
+    </div>
+    <div id="pad" class="pad" aria-label="Números"></div>
+  </main>
+
+  <!-- Pantalla inicial: selección de nivel -->
+  <div id="start-screen" class="overlay">
+    <div class="card">
+      <h2>Sudoku</h2>
+      <p>Elige el nivel de dificultad</p>
+      <div class="levels">
+        <button class="btn level" type="button" data-level="facil">Fácil</button>
+        <button class="btn level" type="button" data-level="medio">Medio</button>
+        <button class="btn level" type="button" data-level="dificil">Difícil</button>
+        <button class="btn level" type="button" data-level="master">Máster</button>
+      </div>
+      <p id="generating" class="muted" hidden>Generando tablero…</p>
+      <button id="btn-cancel-new" class="btn link" type="button" hidden>Volver a la partida</button>
+    </div>
+  </div>
+
+  <!-- Configuración -->
+  <dialog id="settings-dialog" class="card">
+    <form method="dialog">
+      <h2>Configuración</h2>
+      <label class="option">
+        <input type="checkbox" id="opt-show-errors">
+        <span>Señalar números erróneos</span>
+      </label>
+      <div class="dialog-actions">
+        <button class="btn" value="close">Cerrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Victoria -->
+  <div id="win-screen" class="overlay" hidden>
+    <div class="card">
+      <h2>¡Felicidades!</h2>
+      <p id="win-text"></p>
+      <button id="btn-play-again" class="btn" type="button">Jugar de nuevo</button>
+    </div>
+  </div>
+
+  <!-- Derrota -->
+  <div id="lose-screen" class="overlay" hidden>
+    <div class="card">
+      <h2>Perdiste</h2>
+      <p>Cometiste 3 errores.</p>
+      <div class="levels">
+        <button id="btn-retry" class="btn" type="button">Reiniciar este tablero</button>
+        <button id="btn-lose-new" class="btn" type="button">Nuevo juego</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/sudoku.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
