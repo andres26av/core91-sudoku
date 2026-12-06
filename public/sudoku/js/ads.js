@@ -9,10 +9,10 @@
 (function () {
   'use strict';
 
-  const ADSENSE_CLIENT = ''; // p. ej. 'ca-pub-1234567890123456'
+  const ADSENSE_CLIENT = 'ca-pub-3795049830508465';
   const SLOTS = {
-    below: '', // ID del bloque de anuncio bajo el juego
-    side: '',  // ID del bloque de anuncio lateral
+    below: '5745994031', // sudoku-debajo
+    side: '4956877733',  // sudoku-lateral
   };
   const SIDE_MEDIA = '(min-width: 1100px)'; // debe coincidir con styles.css
 

@@ -9,7 +9,9 @@
   },
   "routes": [
     { "pattern": "play.core91.dev/sudoku*", "zone_name": "core91.dev" },
-    { "pattern": "play.core91.dev/robots.txt", "zone_name": "core91.dev" }
+    { "pattern": "play.core91.dev/robots.txt", "zone_name": "core91.dev" },
+    // ads.txt de AdSense debe estar en el dominio principal
+    { "pattern": "core91.dev/ads.txt", "zone_name": "core91.dev" }
   ],
   "workers_dev": true
 }
