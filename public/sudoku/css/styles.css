@@ -27,10 +27,12 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
   color: var(--ink);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
 }
+
+/* ---------- Estructura: contenido + columna lateral de anuncio ---------- */
+
+.page { display: flex; justify-content: center; gap: 2rem; }
+.content { display: flex; flex-direction: column; align-items: center; min-width: 0; }
 
 .btn {
   font: inherit;
@@ -132,6 +134,30 @@ body {
 .pad-btn .left { font-size: 0.7rem; color: var(--muted); min-height: 0.9rem; }
 .pad-btn.done { background: var(--pad-done); color: #9ca3af; }
 .pad-btn.done:hover { background: var(--pad-done); }
+
+/* ---------- Anuncios ---------- */
+
+/* Espacio reservado para que el anuncio no desplace el contenido al cargar. */
+.ad { display: block; position: relative; padding-top: 1.1rem; }
+.ad::before {
+  content: "Publicidad";
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.ad-below { width: min(94vw, 728px); min-height: 110px; margin-top: 2.5rem; }
+.ad-side { width: 300px; min-height: 600px; position: sticky; top: 1rem; align-self: flex-start; margin-top: 1rem; }
+@media (max-width: 1099px) { .ad-side { display: none !important; } }
+
+/* ---------- Texto informativo ---------- */
+
+.about { width: min(94vw, 640px); margin-top: 2.5rem; line-height: 1.6; }
+.about h2 { font-size: 1.2rem; margin: 1.75rem 0 0.5rem; }
+.about ul { padding-left: 1.25rem; }
+.site-footer { width: min(94vw, 640px); margin: 2rem 0 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+.site-footer a { color: var(--accent); }
 
 /* ---------- Pantallas superpuestas y diálogos ---------- */
 

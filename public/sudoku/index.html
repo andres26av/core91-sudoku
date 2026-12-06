@@ -3,10 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sudoku</title>
+  <title>Sudoku online gratis: 4 niveles de dificultad | Core91 Play</title>
+  <meta name="description" content="Juega al Sudoku online gratis, sin registro y sin descargas. Elige entre Fácil, Medio, Difícil y Máster, con tableros nuevos cada partida y ayuda para detectar errores.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://play.core91.dev/sudoku/">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Vista previa al compartir en redes -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Core91 Play">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://play.core91.dev/sudoku/">
+  <meta property="og:title" content="Sudoku online gratis | Core91 Play">
+  <meta property="og:description" content="Juega al Sudoku en el navegador: 4 niveles, tableros nuevos en cada partida y sin registro.">
+  <meta property="og:image" content="https://play.core91.dev/sudoku/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tablero de Sudoku de Core91 Play">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Sudoku online - Core91 Play",
+    "url": "https://play.core91.dev/sudoku/",
+    "description": "Sudoku online gratis con cuatro niveles de dificultad: Fácil, Medio, Difícil y Máster.",
+    "inLanguage": "es",
+    "applicationCategory": "GameApplication",
+    "genre": "Puzzle",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requiere JavaScript",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+<div class="page">
+<div class="content">
   <header class="topbar">
     <h1>Sudoku</h1>
     <div class="info">
@@ -27,6 +65,46 @@
     </div>
     <div id="pad" class="pad" aria-label="Números"></div>
   </main>
+
+  <!-- Anuncio bajo el juego (separado de los controles para evitar clics accidentales) -->
+  <aside class="ad ad-below" data-ad="below" aria-label="Publicidad" hidden></aside>
+
+  <!-- Contenido indexable -->
+  <article class="about">
+    <h2>Cómo jugar al Sudoku</h2>
+    <p>El Sudoku es un rompecabezas de lógica sobre una cuadrícula de 9×9 dividida en nueve bloques de 3×3. El objetivo es completar todas las casillas vacías con números del 1 al 9 de modo que:</p>
+    <ul>
+      <li>cada <strong>fila</strong> contenga los números del 1 al 9 sin repetir,</li>
+      <li>cada <strong>columna</strong> contenga los números del 1 al 9 sin repetir,</li>
+      <li>cada <strong>bloque de 3×3</strong> contenga los números del 1 al 9 sin repetir.</li>
+    </ul>
+    <p>Cada tablero tiene una única solución, así que siempre se puede resolver con lógica, sin adivinar.</p>
+
+    <h2>Niveles de dificultad</h2>
+    <ul>
+      <li><strong>Fácil:</strong> 42 números de partida, ideal para aprender.</li>
+      <li><strong>Medio:</strong> 34 números, requiere algo más de deducción.</li>
+      <li><strong>Difícil:</strong> 28 números, para jugadores con experiencia.</li>
+      <li><strong>Máster:</strong> unos 23 a 26 números, el reto más exigente.</li>
+    </ul>
+
+    <h2>Controles y ayudas</h2>
+    <ul>
+      <li>Al pasar el puntero por una casilla se resaltan su fila, su columna y su bloque.</li>
+      <li>Los botones del 1 al 9 indican cuántas veces falta colocar cada número y se oscurecen al completarlo.</li>
+      <li>Con la opción <em>Señalar números erróneos</em> activada, los errores se marcan en rojo y la partida termina al tercer error.</li>
+      <li>También puedes jugar con el teclado: flechas para moverte, números del 1 al 9 para escribir y Borrar o Supr para borrar.</li>
+    </ul>
+  </article>
+
+  <footer class="site-footer">
+    <p>Sudoku · <a href="https://core91.dev/">Core91</a></p>
+  </footer>
+</div>
+
+  <!-- Anuncio lateral: solo en pantallas anchas -->
+  <aside class="ad ad-side" data-ad="side" aria-label="Publicidad" hidden></aside>
+</div>
 
   <!-- Pantalla inicial: selección de nivel -->
   <div id="start-screen" class="overlay">
@@ -81,5 +159,6 @@
 
   <script src="js/sudoku.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/ads.js"></script>
 </body>
 </html>
