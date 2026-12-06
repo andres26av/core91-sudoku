@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "core91-sudoku",
+  "compatibility_date": "2025-06-01",
+  // Sitio estático: solo se publica la carpeta public/
+  "assets": {
+    "directory": "./public"
+  }
+}
