@@ -4,6 +4,7 @@
 
   const { LEVELS, generate } = window.Sudoku;
   const SETTINGS_KEY = 'sudoku.settings';
+  const THEME_KEY = 'sudoku.theme'; // también lo lee el script del <head>
   const MAX_MISTAKES = 3;
 
   const $ = (id) => document.getElementById(id);
@@ -313,6 +314,38 @@
     optShowErrors.checked = settings.showErrors;
     settingsDialog.showModal();
   });
+
+  /* ---------- Tema claro / oscuro ---------- */
+  // El <head> ya aplicó el tema guardado (o el del sistema) antes de pintar.
+
+  const themeBtn = $('btn-theme');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const dark = theme === 'dark';
+    themeBtn.textContent = dark ? '☀' : '☾';
+    const label = dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+    themeBtn.setAttribute('aria-label', label);
+    themeBtn.title = label;
+    if (themeMeta) themeMeta.content = dark ? '#0f172a' : '#2563eb';
+  }
+
+  // Las transiciones de color se activan solo durante el cambio (clase .theme-anim),
+  // para no frenar el resaltado del tablero ni animar la carga de la página.
+  let themeAnimTimer = null;
+
+  themeBtn.addEventListener('click', () => {
+    const root = document.documentElement;
+    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.classList.add('theme-anim');
+    clearTimeout(themeAnimTimer);
+    themeAnimTimer = setTimeout(() => root.classList.remove('theme-anim'), 400);
+    applyTheme(theme);
+    try { localStorage.setItem(THEME_KEY, theme); } catch (_) { /* sin almacenamiento */ }
+  });
+
+  applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
 
   optShowErrors.addEventListener('change', () => {
     settings.showErrors = optShowErrors.checked;

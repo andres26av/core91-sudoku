@@ -13,10 +13,48 @@
   --error-bg: #fde4e4;
   --pad: #e8eefc;
   --pad-done: #374151;
+  --pad-done-ink: #9ca3af;
+  --backdrop: rgba(15, 23, 42, 0.55);
+  color-scheme: light;
   --board-size: min(94vw, 500px, calc(100vh - 260px));
 }
 
+:root[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --ink: #e5e7eb;
+  --muted: #94a3b8;
+  --line: #334155;
+  --line-strong: #94a3b8;
+  --accent: #60a5fa;
+  --hl: #233350;
+  --focus: #2f4a75;
+  --same: #2b4778;
+  --error: #f87171;
+  --error-bg: #4a1f24;
+  --pad: #233150;
+  --pad-done: #0b1220;
+  --pad-done-ink: #475569;
+  --backdrop: rgba(2, 6, 23, 0.7);
+  color-scheme: dark;
+}
+
 * { box-sizing: border-box; }
+
+/* Solo mientras se cambia de tema (clase puesta por app.js): fundido suave de colores. */
+:root.theme-anim,
+:root.theme-anim *,
+:root.theme-anim *::before,
+:root.theme-anim *::after {
+  transition: background-color 0.35s ease, color 0.35s ease,
+    border-color 0.35s ease, box-shadow 0.35s ease !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root.theme-anim,
+  :root.theme-anim *,
+  :root.theme-anim *::before,
+  :root.theme-anim *::after { transition: none !important; }
+}
 
 [hidden],
 dialog:not([open]) { display: none !important; }
@@ -45,7 +83,17 @@ body {
 }
 .btn:hover { border-color: var(--accent); color: var(--accent); }
 .btn:disabled { opacity: 0.5; cursor: wait; }
-.btn.icon { padding: 0.5rem 0.7rem; font-size: 1.1rem; line-height: 1; }
+/* Tamaño fijo: los símbolos (⚙ ☾ ☀) miden distinto y no deben mover la barra al cambiar. */
+.btn.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  padding: 0;
+  font-size: 1.1rem;
+  line-height: 1;
+  overflow: hidden;
+}
 .btn.link { border: none; background: none; color: var(--accent); margin-top: 0.75rem; }
 
 /* ---------- Barra superior ---------- */
@@ -60,12 +108,13 @@ body {
   padding: 1rem 0 0.75rem;
 }
 .topbar h1 { margin: 0; font-size: 1.5rem; }
-.info { display: flex; gap: 0.75rem; align-items: center; font-variant-numeric: tabular-nums; }
+.info { display: flex; gap: 0.5rem; align-items: center; font-variant-numeric: tabular-nums; }
 .badge { background: var(--pad); color: var(--accent); padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
 .badge:empty { display: none; }
 .timer { font-weight: 600; }
 .mistakes { color: var(--error); font-size: 0.9rem; }
-.actions { display: flex; gap: 0.5rem; }
+.actions { display: flex; gap: 0.4rem; }
+.actions .btn:not(.icon) { padding-inline: 0.8rem; }
 
 /* ---------- Tablero ---------- */
 
@@ -132,7 +181,7 @@ body {
 .pad-btn:hover { background: var(--focus); }
 .pad-btn .num { font-size: 1.5rem; font-weight: 600; line-height: 1.1; }
 .pad-btn .left { font-size: 0.7rem; color: var(--muted); min-height: 0.9rem; }
-.pad-btn.done { background: var(--pad-done); color: #9ca3af; }
+.pad-btn.done { background: var(--pad-done); color: var(--pad-done-ink); }
 .pad-btn.done:hover { background: var(--pad-done); }
 
 /* ---------- Anuncios ---------- */
@@ -169,7 +218,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(15, 23, 42, 0.55);
+  background: var(--backdrop);
   z-index: 10;
 }
 
@@ -194,7 +243,7 @@ body {
 
 dialog.card { text-align: left; }
 dialog.card form { width: 100%; }
-dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
+dialog::backdrop { background: rgba(2, 6, 23, 0.6); }
 .option { display: flex; gap: 0.6rem; align-items: center; margin: 1rem 0; cursor: pointer; }
 .option input { width: 1.1rem; height: 1.1rem; }
 .dialog-actions { display: flex; justify-content: flex-end; }
